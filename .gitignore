@@ -1,0 +1,24 @@
+# Raw data: never commit it. The README explains how to get it.
+data/raw/*
+!data/raw/.gitkeep
+
+# Processed data: rebuilt by running the code
+data/processed/*
+!data/processed/.gitkeep
+
+# Virtual environment
+.venv/
+
+# Python and notebook caches
+__pycache__/
+*.pyc
+.pytest_cache/
+.ipynb_checkpoints/
+
+# Secrets and machine-specific files
+.env
+.streamlit/secrets.toml
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

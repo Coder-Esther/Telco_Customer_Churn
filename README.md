@@ -1,0 +1,40 @@
+# Telco Customer Churn: who to contact first, and is it worth it?
+
+**Status: in progress.** Stage 1 of 12 (setup) is complete. Results will be added as each stage is run.
+
+## Business problem
+
+A telecom company is losing customers, and its retention manager can only contact a limited number each month. This project aims to answer:
+
+1. Which customers are most likely to leave?
+2. What types of customers do we have?
+3. Who should we contact first, with what offer, and is it worth the cost?
+
+## Data
+
+This project uses the IBM Telco Customer Churn dataset. **It is a sample dataset about a fictional company**, so the findings do not describe a real business.
+
+It is a single snapshot with no dates. It cannot show trends over time or predict *when* a customer will leave.
+
+The raw data is not stored in this repository. Search for "IBM Telco Customer Churn" on Kaggle, download the file, and place this CSV in `data/raw/`:
+
+`WA_Fn-UseC_-Telco-Customer-Churn.csv`
+
+## Setup (Windows PowerShell, Python 3.14)
+
+```powershell
+py -3.14 -m venv .venv
+.venv\Scripts\python.exe -m pip install -r requirements.txt
+```
+
+## Folders
+
+| Folder | Contents |
+|---|---|
+| `data/raw` | Original data, never edited, not committed |
+| `data/processed` | Data produced by the code, not committed |
+| `notebooks` | Exploration |
+| `sql` | Business queries |
+| `src` | Reusable code |
+| `tests` | Automated tests |
+| `reports/figures` | Saved charts |

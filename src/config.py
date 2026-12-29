@@ -1,0 +1,13 @@
+"""Paths and settings shared by the whole project."""
+
+from pathlib import Path
+
+# This file is <project>/src/config.py, so the project folder is two levels up.
+PROJECT_ROOT = Path(__file__).resolve().parents[1]
+
+RAW_CSV = PROJECT_ROOT / "data" / "raw" / "WA_Fn-UseC_-Telco-Customer-Churn.csv"
+PROCESSED_DIR = PROJECT_ROOT / "data" / "processed"
+FIGURES_DIR = PROJECT_ROOT / "reports" / "figures"
+
+# One fixed seed, so random steps (such as the train/test split) are repeatable.
+RANDOM_STATE = 42
