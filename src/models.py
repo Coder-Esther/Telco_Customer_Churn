@@ -52,7 +52,7 @@ def simplify_no_service(X):
     )
 
 
-def make_pipeline(classifier):
+def make_pipeline(classifier, numbers=NUMBERS, categories=CATEGORIES):
     """Join every preparation step to the model.
 
     Inside a pipeline, the scaler and encoder learn only from the rows the model
@@ -60,10 +60,10 @@ def make_pipeline(classifier):
     """
     prepare = ColumnTransformer(
         [
-            ("numbers", StandardScaler(), NUMBERS),
+            ("numbers", StandardScaler(), numbers),
             # drop="first" makes one option the comparison group, such as
             # "Month-to-month" for contract.
-            ("categories", OneHotEncoder(drop="first", sparse_output=False), CATEGORIES),
+            ("categories", OneHotEncoder(drop="first", sparse_output=False), categories),
         ],
         verbose_feature_names_out=False,
     )

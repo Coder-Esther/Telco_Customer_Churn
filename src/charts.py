@@ -247,3 +247,37 @@ def plot_reach(shares, reached):
     ax.legend(loc="lower right", frameon=False)
     return _finish(ax, "The model reaches churners sooner than the rule",
                    "Test customers, contacted from highest to lowest risk")
+
+
+def plot_importance(importance):
+    """Draw how much PR-AUC falls when each group of features is shuffled."""
+    drops = importance.groupby("group")["drop"].mean().sort_values(ascending=False)
+    _, ax = plt.subplots(figsize=(8, 4.2))
+    # Shuffling a useless group can score slightly above normal by chance. Show it as 0.
+    drops = drops.clip(lower=0)
+    bars = ax.barh(drops.index, drops, height=0.45, color=BLUE, zorder=2)
+    ax.bar_label(bars, fmt="%.3f", padding=4, color=TEXT)
+    ax.set_xlim(0, drops.max() * 1.15)
+    ax.grid(axis="x", color=GRID, zorder=0)
+    ax.invert_yaxis()
+    ax.set_xlabel("Fall in PR-AUC when shuffled", color=MUTED)
+    return _finish(ax, "Services with charges, and tenure, matter most",
+                   "A bigger fall means the model relies on that information more")
+
+
+def plot_customer_effects(effects, titles):
+    """Draw what raised or lowered the score of each customer, side by side."""
+    fig, axes = plt.subplots(1, len(effects), figsize=(12, 4.4), sharey=True)
+    limit = effects.abs().to_numpy().max() * 1.35
+    for ax, (_, customer), title in zip(axes, effects.iterrows(), titles):
+        colors = ["#ec4647" if effect > 0 else BLUE for effect in customer]
+        bars = ax.barh(customer.index, customer, height=0.5, color=colors, zorder=2)
+        ax.bar_label(bars, fmt="%+.2f", padding=4, color=TEXT)
+        ax.axvline(0, color=MUTED, linewidth=1, zorder=3)
+        ax.set_xlim(-limit, limit)
+        ax.grid(axis="x", color=GRID, zorder=0)
+        ax.set_xlabel("Effect on score (log-odds)", color=MUTED)
+        _finish(ax, *title)
+    axes[0].invert_yaxis()
+    fig.tight_layout()
+    return fig
