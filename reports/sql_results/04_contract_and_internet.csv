@@ -1,0 +1,10 @@
+churn_rank,contract,internet_service,customers,churn_rate_pct,points_vs_average
+1,Month-to-month,Fiber optic,2128,54.6,28.1
+2,Month-to-month,DSL,1223,32.2,5.7
+3,One year,Fiber optic,539,19.3,-7.2
+4,Month-to-month,No,524,18.9,-7.6
+5,One year,DSL,570,9.3,-17.2
+6,Two year,Fiber optic,429,7.2,-19.3
+7,One year,No,364,2.5,-24.1
+8,Two year,DSL,628,1.9,-24.6
+9,Two year,No,638,0.8,-25.8

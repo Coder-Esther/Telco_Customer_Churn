@@ -1,0 +1,13 @@
+contract,rank_in_contract,payment_method,customers,churn_rate_pct
+Month-to-month,1,Electronic check,1850,53.7
+Month-to-month,2,Bank transfer (automatic),589,34.1
+Month-to-month,3,Credit card (automatic),543,32.8
+Month-to-month,4,Mailed check,893,31.6
+One year,1,Electronic check,347,18.4
+One year,2,Credit card (automatic),398,10.3
+One year,3,Bank transfer (automatic),391,9.7
+One year,4,Mailed check,337,6.8
+Two year,1,Electronic check,168,7.7
+Two year,2,Bank transfer (automatic),564,3.4
+Two year,3,Credit card (automatic),581,2.2
+Two year,4,Mailed check,382,0.8

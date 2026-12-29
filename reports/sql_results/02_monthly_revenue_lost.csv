@@ -1,0 +1,4 @@
+contract,monthly_revenue,revenue_lost,pct_of_contract_revenue,share_of_all_lost_pct,total_revenue_lost,total_lost_pct
+Month-to-month,257294.15,120847.1,47.0,86.9,139130.85,30.5
+One year,95816.6,14118.45,14.7,10.1,139130.85,30.5
+Two year,103005.85,4165.3,4.0,3.0,139130.85,30.5

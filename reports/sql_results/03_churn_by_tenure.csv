@@ -1,0 +1,6 @@
+tenure_band,customers,churned,churn_rate_pct,running_share_of_churners_pct
+00-06 months,1481,784,52.9,41.9
+07-12 months,705,253,35.9,55.5
+13-24 months,1024,294,28.7,71.2
+25-48 months,1594,325,20.4,88.6
+49-72 months,2239,213,9.5,100.0

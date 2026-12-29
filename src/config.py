@@ -18,3 +18,7 @@ TEST_CSV = PROCESSED_DIR / "test.csv"
 
 # Share of customers held back for the final evaluation.
 TEST_SIZE = 0.20
+
+DATABASE = PROCESSED_DIR / "telco.db"
+SQL_DIR = PROJECT_ROOT / "sql"
+SQL_RESULTS_DIR = PROJECT_ROOT / "reports" / "sql_results"

@@ -1,6 +1,6 @@
 # Telco Customer Churn: who to contact first, and is it worth it?
 
-**Status: in progress.** Stages 1 and 2 of 12 (setup and data checks) are complete. Results will be added as each stage is run.
+**Status: in progress.** Stages 1 to 3 of 12 (setup, data checks and SQL) are complete. Results will be added as each stage is run.
 
 ## Business problem
 
@@ -35,13 +35,19 @@ Clean the data and create the train/test split:
 .venv\Scripts\python.exe -m src.prepare_data
 ```
 
+Load the data into SQLite and run the business queries:
+
+```powershell
+.venv\Scripts\python.exe -m src.run_queries
+```
+
 Run the tests:
 
 ```powershell
 .venv\Scripts\python.exe -m pytest
 ```
 
-Every cleaning decision is explained in the [cleaning log](reports/cleaning_log.md).
+Every cleaning decision is explained in the [cleaning log](reports/cleaning_log.md). The query results are explained in the [SQL findings](reports/sql_findings.md).
 
 ## Folders
 
@@ -53,4 +59,4 @@ Every cleaning decision is explained in the [cleaning log](reports/cleaning_log.
 | `sql` | Business queries |
 | `src` | Reusable code |
 | `tests` | Automated tests |
-| `reports` | Cleaning log and saved charts |
+| `reports` | Cleaning log, SQL findings and results, and saved charts |
