@@ -1,6 +1,6 @@
 # Telco Customer Churn: who to contact first, and is it worth it?
 
-**Status: in progress.** Stages 1 to 10 of 12 are complete. The dashboard and final write-up are still to come. Results will be added as each stage is run.
+**Status: in progress.** Stages 1 to 11 of 12 are complete. The final write-up is still to come. Results will be added as each stage is run.
 
 ## Business problem
 
@@ -71,6 +71,20 @@ Create the contact list:
 .venv\Scripts\python.exe -m src.retention
 ```
 
+Export the CSV files for Power BI (saved in `data/processed/power_bi`):
+
+```powershell
+.venv\Scripts\python.exe -m src.export_power_bi
+```
+
+Open the dashboard:
+
+```powershell
+.venv\Scripts\python.exe -m streamlit run streamlit_app.py
+```
+
+![Dashboard with a ranked contact list and adjustable assumptions](reports/figures/18_dashboard.jpg)
+
 Run the tests:
 
 ```powershell
@@ -89,4 +103,5 @@ Every cleaning decision is explained in the [cleaning log](reports/cleaning_log.
 | `sql` | Business queries |
 | `src` | Reusable code |
 | `tests` | Automated tests |
+| `streamlit_app.py` | Dashboard |
 | `reports` | Cleaning log, SQL findings and results, and saved charts |

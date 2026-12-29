@@ -118,6 +118,15 @@ def summarise_plan(customers, assumptions, max_contacts):
     }
 
 
+def break_even_success_rate(contacts, assumptions):
+    """Return the success rate at which contacting this list makes no profit or loss."""
+    value = customer_value(contacts["monthly_charges"], assumptions)
+    possible_gain = (contacts["risk"] * value).sum()
+    if possible_gain == 0:
+        return float("nan")
+    return assumptions.offer_cost * len(contacts) / possible_gain
+
+
 def change_assumptions(customers, base, max_contacts, changes):
     """Recalculate the plan, changing one assumption at a time."""
     rows = []

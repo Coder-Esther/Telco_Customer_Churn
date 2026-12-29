@@ -40,3 +40,5 @@ TEST_RESULTS_CSV = PROJECT_ROOT / "reports" / "test_results.csv"
 
 CONTACT_LIST_CSV = PROCESSED_DIR / "contact_list.csv"
 SCORED_CUSTOMERS_CSV = PROCESSED_DIR / "scored_customers.csv"
+
+POWER_BI_DIR = PROCESSED_DIR / "power_bi"

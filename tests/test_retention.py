@@ -6,6 +6,7 @@ import pytest
 from src.retention import (
     Assumptions,
     backtest_net_value,
+    break_even_success_rate,
     change_assumptions,
     choose_contacts,
     customer_value,
@@ -76,6 +77,15 @@ def test_changing_one_assumption_leaves_the_rest_alone(customers):
     # At a cost of 80, only "high" is worth it: 96 - 80 = 16.
     assert table["customers_contacted"].tolist() == [2, 1]
     assert table["expected_net_value"].tolist() == pytest.approx([68, 16])
+
+
+def test_break_even_known_answer(customers):
+    # Risks add up to 1.5, so a perfect offer would gain 1.5 x 600 = 900 and cost 150.
+    assert break_even_success_rate(customers, EXAMPLE) == pytest.approx(150 / 900)
+
+
+def test_break_even_with_nobody_contacted_is_missing(customers):
+    assert pd.isna(break_even_success_rate(customers.head(0), EXAMPLE))
 
 
 @pytest.mark.parametrize("bad", [{"success_rate": 1.5}, {"offer_cost": -1}])
