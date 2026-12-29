@@ -53,12 +53,16 @@ def risk_scores(model, X):
 def cross_validate_model(model, X, y):
     """Fit on four fifths of the data, score on the rest, and repeat five times.
 
-    Every model gets the same folds, so the comparison is fair.
+    Every model gets the same folds, so the comparison is fair. Returns the
+    metrics for each fold, and one score per customer from a model that was not
+    fitted on that customer.
     """
     folds = StratifiedKFold(N_FOLDS, shuffle=True, random_state=RANDOM_STATE)
     results = []
+    all_scores = pd.Series(index=X.index, dtype=float)
     for fold, (fit_rows, check_rows) in enumerate(folds.split(X, y), start=1):
         fitted = clone(model).fit(X.iloc[fit_rows], y.iloc[fit_rows])
         scores = risk_scores(fitted, X.iloc[check_rows])
+        all_scores.iloc[check_rows] = scores
         results.append({"fold": fold, **score_predictions(y.iloc[check_rows], scores)})
-    return pd.DataFrame(results)
+    return pd.DataFrame(results), all_scores

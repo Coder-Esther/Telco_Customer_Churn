@@ -1,6 +1,6 @@
 # Telco Customer Churn: who to contact first, and is it worth it?
 
-**Status: in progress.** Stages 1 to 6 of 12 (setup, data checks, SQL, exploration, segmentation and baselines) are complete. Results will be added as each stage is run.
+**Status: in progress.** Stages 1 to 7 of 12 (setup, data checks, SQL, exploration, segmentation, baselines and models) are complete. Results will be added as each stage is run.
 
 ## Business problem
 
@@ -53,13 +53,19 @@ Score the baselines:
 .venv\Scripts\python.exe -m src.baselines
 ```
 
+Train and compare the models (this takes a few minutes):
+
+```powershell
+.venv\Scripts\python.exe -m src.models
+```
+
 Run the tests:
 
 ```powershell
 .venv\Scripts\python.exe -m pytest
 ```
 
-Every cleaning decision is explained in the [cleaning log](reports/cleaning_log.md). The query results are explained in the [SQL findings](reports/sql_findings.md), and the charts in the [exploration notebook](notebooks/02_exploration.ipynb). The customer groups are described in the [segmentation notebook](notebooks/03_segmentation.ipynb), and the simple rule our models must beat in the [baselines notebook](notebooks/04_baselines.ipynb).
+Every cleaning decision is explained in the [cleaning log](reports/cleaning_log.md). The query results are explained in the [SQL findings](reports/sql_findings.md), and the charts in the [exploration notebook](notebooks/02_exploration.ipynb). The customer groups are described in the [segmentation notebook](notebooks/03_segmentation.ipynb), and the simple rule our models must beat in the [baselines notebook](notebooks/04_baselines.ipynb). The model comparison is in the [models notebook](notebooks/05_models.ipynb).
 
 ## Folders
 

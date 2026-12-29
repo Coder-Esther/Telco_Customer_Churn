@@ -46,7 +46,7 @@ BASELINES = {
 def main():
     X, y = split_features_target(pd.read_csv(TRAIN_CSV))
     results = pd.concat(
-        [cross_validate_model(model, X, y).assign(model=name)
+        [cross_validate_model(model, X, y)[0].assign(model=name)
          for name, model in BASELINES.items()],
         ignore_index=True,
     )

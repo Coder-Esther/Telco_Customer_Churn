@@ -1,0 +1,21 @@
+fold,pr_auc,roc_auc,precision_top10,recall_top10,model
+1,0.644,0.8467,0.708,0.2676,Logistic regression
+2,0.6351,0.8244,0.7611,0.2876,Logistic regression
+3,0.6797,0.8403,0.7788,0.2943,Logistic regression
+4,0.6759,0.8607,0.7699,0.291,Logistic regression
+5,0.6581,0.8507,0.7522,0.2843,Logistic regression
+1,0.6517,0.845,0.7168,0.2709,Gradient boosting
+2,0.6359,0.8304,0.7522,0.2843,Gradient boosting
+3,0.6845,0.845,0.7876,0.2977,Gradient boosting
+4,0.6852,0.8642,0.7788,0.2943,Gradient boosting
+5,0.6748,0.8598,0.7876,0.2977,Gradient boosting
+1,0.6427,0.8464,0.6991,0.2642,Logistic regression (weighted)
+2,0.6329,0.8244,0.7434,0.2809,Logistic regression (weighted)
+3,0.678,0.8404,0.7788,0.2943,Logistic regression (weighted)
+4,0.6695,0.8584,0.7522,0.2843,Logistic regression (weighted)
+5,0.6594,0.8505,0.7345,0.2776,Logistic regression (weighted)
+1,0.6538,0.8458,0.6991,0.2642,Gradient boosting (weighted)
+2,0.6341,0.8318,0.7345,0.2776,Gradient boosting (weighted)
+3,0.6843,0.8449,0.7729,0.2921,Gradient boosting (weighted)
+4,0.6817,0.8639,0.7876,0.2977,Gradient boosting (weighted)
+5,0.682,0.8613,0.7699,0.291,Gradient boosting (weighted)

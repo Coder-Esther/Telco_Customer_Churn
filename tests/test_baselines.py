@@ -62,6 +62,7 @@ def test_rule_ranks_monthly_customers_first_then_newest():
 
 def test_cross_validation_returns_one_row_per_fold():
     X, y = split_features_target(make_customers())
-    results = cross_validate_model(NewestMonthlyFirst(), X, y)
+    results, scores = cross_validate_model(NewestMonthlyFirst(), X, y)
+    assert scores.notna().all()
     assert results["fold"].tolist() == [1, 2, 3, 4, 5]
     assert results["pr_auc"].tolist() == [1.0] * 5

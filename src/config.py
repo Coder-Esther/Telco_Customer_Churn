@@ -30,3 +30,6 @@ BASELINE_RESULTS_CSV = PROJECT_ROOT / "reports" / "baseline_results.csv"
 
 # Share of customers the manager can contact, used to score every model.
 CONTACT_SHARE = 0.10
+
+MODEL_RESULTS_CSV = PROJECT_ROOT / "reports" / "model_results.csv"
+CV_PREDICTIONS_CSV = PROCESSED_DIR / "cv_predictions.csv"
