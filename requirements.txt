@@ -9,6 +9,8 @@ seaborn==0.13.2
 
 # Modelling and segmentation
 scikit-learn==1.10.0
+scipy==1.18.1
+joblib==1.6.0
 kmodes==0.12.2
 
 # Notebooks, dashboard, tests
