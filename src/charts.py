@@ -281,3 +281,50 @@ def plot_customer_effects(effects, titles):
     axes[0].invert_yaxis()
     fig.tight_layout()
     return fig
+
+
+def plot_cutoff(curve):
+    """Draw net value against the number contacted, predicted and actual."""
+    _, ax = plt.subplots(figsize=(8, 5))
+    ax.axhline(0, color=MUTED, linewidth=1)
+    ax.plot(curve["contacted"], curve["predicted"], color=BLUE, linewidth=2,
+            label="Using predicted risk")
+    ax.plot(curve["contacted"], curve["actual"], color=ORANGE, linewidth=2,
+            label="Using who really churned")
+    best = curve.loc[curve["predicted"].idxmax()]
+    ax.scatter(best["contacted"], best["predicted"], s=70, color=BLUE, edgecolor="white",
+               linewidth=2, zorder=3)
+    ax.annotate(f"Best cut-off: {best['contacted']:,.0f} customers",
+                (best["contacted"], best["predicted"]), xytext=(0, 10),
+                textcoords="offset points", ha="center", color=TEXT)
+    ax.set_ylim(top=curve[["predicted", "actual"]].max().max() * 2)
+    ax.xaxis.set_major_formatter("{x:,.0f}")
+    ax.yaxis.set_major_formatter(lambda value, _: f"-${-value:,.0f}" if value < 0 else f"${value:,.0f}")
+    ax.grid(color=GRID, zorder=0)
+    ax.set_xlabel("Customers contacted, best first", color=MUTED)
+    ax.set_ylabel("Total net value", color=MUTED)
+    ax.legend(loc="lower left", frameon=False)
+    return _finish(ax, "Contacting more customers helps, then hurts",
+                   "Training customers, using our starting assumptions")
+
+
+def plot_plan_grid(net_value, contacted):
+    """Draw the plan's net value for each success rate and offer cost."""
+    _, ax = plt.subplots(figsize=(8.5, 5))
+    top = net_value.to_numpy().max()
+    ax.pcolormesh(net_value, cmap=BLUES, vmin=0, vmax=top, edgecolor="white", linewidth=2)
+    for row in range(len(net_value.index)):
+        for column in range(len(net_value.columns)):
+            value, count = net_value.iloc[row, column], contacted.iloc[row, column]
+            label = f"${value:,.0f}\n{count:,} contacted" if count else "Contact\nnobody"
+            color = "white" if value > top * 0.45 else TEXT
+            ax.text(column + 0.5, row + 0.5, label, ha="center", va="center", color=color)
+    ax.set_xticks([i + 0.5 for i in range(len(net_value.columns))],
+                  [f"${cost:,.0f}" for cost in net_value.columns])
+    ax.set_yticks([i + 0.5 for i in range(len(net_value.index))],
+                  [f"{rate:.0%}" for rate in net_value.index])
+    ax.invert_yaxis()
+    ax.set_xlabel("Offer cost per customer", color=MUTED)
+    ax.set_ylabel("Offer success rate", color=MUTED)
+    return _finish(ax, "The plan depends on assumptions we have not tested",
+                   "Expected net value for current customers, with a limit of 10% contacted")

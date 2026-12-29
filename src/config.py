@@ -37,3 +37,6 @@ CV_PREDICTIONS_CSV = PROCESSED_DIR / "cv_predictions.csv"
 FINAL_MODEL = PROCESSED_DIR / "final_model.joblib"
 TEST_PREDICTIONS_CSV = PROCESSED_DIR / "test_predictions.csv"
 TEST_RESULTS_CSV = PROJECT_ROOT / "reports" / "test_results.csv"
+
+CONTACT_LIST_CSV = PROCESSED_DIR / "contact_list.csv"
+SCORED_CUSTOMERS_CSV = PROCESSED_DIR / "scored_customers.csv"
