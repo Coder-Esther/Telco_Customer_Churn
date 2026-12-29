@@ -138,3 +138,46 @@ def plot_services(table, title, subtitle):
     ax.set_xlabel("Churn rate", color=MUTED)
     ax.legend(loc="lower left", frameon=False)
     return _finish(ax, title, subtitle)
+
+
+SEGMENT_COLORS = {
+    "Newer internet": BLUE,
+    "Established internet": ORANGE,
+    "Mostly phone-only": "#00b894",
+}
+
+
+def plot_segment_choice(choice, chosen):
+    """Draw separation and stability for each number of clusters."""
+    fig, axes = plt.subplots(1, 2, figsize=(9, 4))
+    panels = [("silhouette", "Separation (silhouette)"),
+              ("stability_mean", "Stability (adjusted Rand index)")]
+    for ax, (column, title) in zip(axes, panels):
+        colors = [BLUE if count == chosen else "#b6d5f8" for count in choice["clusters"]]
+        bars = ax.bar(choice["clusters"], choice[column], width=0.55, color=colors)
+        ax.bar_label(bars, fmt="%.2f", padding=3, color=TEXT)
+        ax.set_ylim(0, choice[column].max() * 1.15)
+        ax.set_yticks([])
+        ax.set_xlabel("Number of clusters", color=MUTED)
+        _finish(ax, title, "Higher is better")
+    return fig
+
+
+def plot_segment_map(customers):
+    """Draw every customer by tenure and monthly charge, colored by segment."""
+    _, ax = plt.subplots(figsize=(8, 5))
+    # Shuffle, so the last segment drawn does not hide the others.
+    shuffled = customers.sample(frac=1, random_state=0)
+    ax.scatter(
+        shuffled["tenure"], shuffled["monthly_charges"], s=9, alpha=0.6,
+        c=shuffled["segment"].map(SEGMENT_COLORS), linewidth=0,
+    )
+    for name, color in SEGMENT_COLORS.items():
+        ax.scatter([], [], s=50, color=color, label=name)
+    ax.legend(loc="upper left", bbox_to_anchor=(1, 1), frameon=False)
+    ax.yaxis.set_major_formatter("${x:.0f}")
+    ax.grid(color=GRID, zorder=0)
+    ax.set_axisbelow(True)
+    ax.set_xlabel("Tenure (months)", color=MUTED)
+    ax.set_ylabel("Monthly charge", color=MUTED)
+    return _finish(ax, "Three customer segments", "Each dot is one customer")

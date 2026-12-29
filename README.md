@@ -1,6 +1,6 @@
 # Telco Customer Churn: who to contact first, and is it worth it?
 
-**Status: in progress.** Stages 1 to 4 of 12 (setup, data checks, SQL and exploration) are complete. Results will be added as each stage is run.
+**Status: in progress.** Stages 1 to 5 of 12 (setup, data checks, SQL, exploration and segmentation) are complete. Results will be added as each stage is run.
 
 ## Business problem
 
@@ -41,13 +41,19 @@ Load the data into SQLite and run the business queries:
 .venv\Scripts\python.exe -m src.run_queries
 ```
 
+Group customers into segments (this takes several minutes):
+
+```powershell
+.venv\Scripts\python.exe -m src.segmentation
+```
+
 Run the tests:
 
 ```powershell
 .venv\Scripts\python.exe -m pytest
 ```
 
-Every cleaning decision is explained in the [cleaning log](reports/cleaning_log.md). The query results are explained in the [SQL findings](reports/sql_findings.md), and the charts in the [exploration notebook](notebooks/02_exploration.ipynb).
+Every cleaning decision is explained in the [cleaning log](reports/cleaning_log.md). The query results are explained in the [SQL findings](reports/sql_findings.md), and the charts in the [exploration notebook](notebooks/02_exploration.ipynb). The customer groups are described in the [segmentation notebook](notebooks/03_segmentation.ipynb).
 
 ## Folders
 
