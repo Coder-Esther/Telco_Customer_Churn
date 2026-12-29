@@ -25,3 +25,8 @@ SQL_RESULTS_DIR = PROJECT_ROOT / "reports" / "sql_results"
 
 SEGMENTS_CSV = PROCESSED_DIR / "customer_segments.csv"
 SEGMENT_CHOICE_CSV = PROJECT_ROOT / "reports" / "segment_choice.csv"
+
+BASELINE_RESULTS_CSV = PROJECT_ROOT / "reports" / "baseline_results.csv"
+
+# Share of customers the manager can contact, used to score every model.
+CONTACT_SHARE = 0.10

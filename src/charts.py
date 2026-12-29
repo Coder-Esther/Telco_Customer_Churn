@@ -181,3 +181,27 @@ def plot_segment_map(customers):
     ax.set_xlabel("Tenure (months)", color=MUTED)
     ax.set_ylabel("Monthly charge", color=MUTED)
     return _finish(ax, "Three customer segments", "Each dot is one customer")
+
+
+def plot_model_comparison(results):
+    """Draw each model's average PR-AUC and top-10% precision, with fold results."""
+    names = results["model"].unique()  # keeps the order they were run in
+    averages = results.groupby("model")[["pr_auc", "precision_top10"]].mean().loc[names]
+    fig, axes = plt.subplots(1, 2, figsize=(10, 4))
+    panels = [
+        ("pr_auc", "PR-AUC", "Ranking quality across all customers"),
+        ("precision_top10", "Precision in the top 10%", "Share of contacted who churned"),
+    ]
+    for ax, (column, title, subtitle) in zip(axes, panels):
+        ax.barh(names, averages[column], height=0.4, color=BLUE, zorder=2)
+        ax.scatter(results[column], results["model"], s=18, color=TEXT, zorder=3)
+        # Write the average to the right of the best fold, so it never covers a dot.
+        best_fold = results.groupby("model")[column].max()
+        for name in names:
+            ax.annotate(f"{averages.loc[name, column]:.3f}", (best_fold[name], name),
+                        xytext=(9, 0), textcoords="offset points", va="center", color=TEXT)
+        ax.set_xlim(0, 1)
+        ax.grid(axis="x", color=GRID, zorder=0)
+        ax.invert_yaxis()
+        _finish(ax, title, f"{subtitle}. Dots are the 5 folds")
+    return fig
