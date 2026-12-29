@@ -205,3 +205,45 @@ def plot_model_comparison(results):
         ax.invert_yaxis()
         _finish(ax, title, f"{subtitle}. Dots are the 5 folds")
     return fig
+
+
+def _percent_axes(ax, xlabel, ylabel):
+    """Format both axes as percentages starting at zero."""
+    ax.xaxis.set_major_formatter(lambda value, _: f"{value:.0%}")
+    ax.yaxis.set_major_formatter(lambda value, _: f"{value:.0%}")
+    ax.set_xlabel(xlabel, color=MUTED)
+    ax.set_ylabel(ylabel, color=MUTED)
+    ax.grid(color=GRID, zorder=0)
+    ax.set_axisbelow(True)
+
+
+def plot_calibration(tables):
+    """Draw predicted against actual churn, one panel per table."""
+    fig, axes = plt.subplots(1, len(tables), figsize=(10, 4.8))
+    for ax, (title, table) in zip(axes, tables.items()):
+        ax.plot([0, 0.85], [0, 0.85], color=MUTED, linewidth=1.5, linestyle=(0, (4, 3)))
+        ax.annotate("Perfect", (0.8, 0.8), xytext=(-8, 4), textcoords="offset points",
+                    ha="right", color=MUTED)
+        ax.plot(table["predicted"], table["actual"], color=BLUE, linewidth=2,
+                marker="o", markersize=8, markeredgecolor="white")
+        ax.set_xlim(0, 0.85)
+        ax.set_ylim(0, 0.85)
+        _percent_axes(ax, "Average predicted risk", "Actual churn rate")
+        _finish(ax, title, "Each dot is a tenth of customers, grouped by risk")
+    return fig
+
+
+def plot_reach(shares, reached):
+    """Draw the share of churners reached as more customers are contacted."""
+    colors = {"Model": BLUE, "Simple rule": ORANGE}
+    _, ax = plt.subplots(figsize=(8, 5))
+    ax.plot([0, 1], [0, 1], color=MUTED, linewidth=1.5, linestyle=(0, (4, 3)),
+            label="Random order")
+    for name, values in reached.items():
+        ax.plot(shares, values, color=colors[name], linewidth=2, label=name)
+    ax.set_xlim(0, 1)
+    ax.set_ylim(0, 1.02)
+    _percent_axes(ax, "Share of customers contacted", "Share of churners reached")
+    ax.legend(loc="lower right", frameon=False)
+    return _finish(ax, "The model reaches churners sooner than the rule",
+                   "Test customers, contacted from highest to lowest risk")

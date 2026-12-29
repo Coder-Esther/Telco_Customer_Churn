@@ -66,3 +66,52 @@ def cross_validate_model(model, X, y):
         all_scores.iloc[check_rows] = scores
         results.append({"fold": fold, **score_predictions(y.iloc[check_rows], scores)})
     return pd.DataFrame(results), all_scores
+
+
+def calibration_table(y_true, risks, n_groups=10):
+    """Compare predicted and actual churn in equal-sized groups, lowest risk first."""
+    table = pd.DataFrame({"churned": np.asarray(y_true), "risk": np.asarray(risks)})
+    # Ranking first means tied risks cannot make two group edges identical.
+    table["group"] = pd.qcut(table["risk"].rank(method="first"), n_groups, labels=False) + 1
+    return table.groupby("group").agg(
+        customers=("churned", "size"), predicted=("risk", "mean"), actual=("churned", "mean")
+    )
+
+
+def share_reached(y_true, scores, shares):
+    """Return the share of all churners reached when contacting each share."""
+    total = np.sum(y_true)
+    return [churners_in_top(y_true, scores, share)[1] / total for share in shares]
+
+
+def bootstrap_metrics(y_true, model_scores, rule_scores, n_resamples=2000):
+    """Return each metric with a 95% range, for the model, the rule and the gap.
+
+    We redraw the customers at random many times and score each new set. The range
+    covers the middle 95% of the results. The model and the rule always get the
+    same customers, so the gap between them is a fair comparison.
+    """
+    y_true, model_scores, rule_scores = map(np.asarray, (y_true, model_scores, rule_scores))
+
+    def score_all(rows):
+        model = score_predictions(y_true[rows], model_scores[rows])
+        rule = score_predictions(y_true[rows], rule_scores[rows])
+        return {
+            **{("Model", metric): value for metric, value in model.items()},
+            **{("Simple rule", metric): value for metric, value in rule.items()},
+            **{("Difference", metric): model[metric] - rule[metric] for metric in model},
+        }
+
+    rng = np.random.default_rng(RANDOM_STATE)
+    size = len(y_true)
+    resampled = pd.DataFrame(
+        [score_all(rng.integers(0, size, size)) for _ in range(n_resamples)]
+    )
+    result = pd.DataFrame(
+        {
+            "estimate": pd.Series(score_all(np.arange(size))),
+            "low": resampled.quantile(0.025),
+            "high": resampled.quantile(0.975),
+        }
+    )
+    return result.rename_axis(["name", "metric"]).reset_index()

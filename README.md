@@ -1,6 +1,6 @@
 # Telco Customer Churn: who to contact first, and is it worth it?
 
-**Status: in progress.** Stages 1 to 7 of 12 (setup, data checks, SQL, exploration, segmentation, baselines and models) are complete. Results will be added as each stage is run.
+**Status: in progress.** Stages 1 to 8 of 12 (setup, data checks, SQL, exploration, segmentation, baselines, models and final evaluation) are complete. Results will be added as each stage is run.
 
 ## Business problem
 
@@ -59,13 +59,19 @@ Train and compare the models (this takes a few minutes):
 .venv\Scripts\python.exe -m src.models
 ```
 
+Score the chosen model on the test set:
+
+```powershell
+.venv\Scripts\python.exe -m src.final_evaluation
+```
+
 Run the tests:
 
 ```powershell
 .venv\Scripts\python.exe -m pytest
 ```
 
-Every cleaning decision is explained in the [cleaning log](reports/cleaning_log.md). The query results are explained in the [SQL findings](reports/sql_findings.md), and the charts in the [exploration notebook](notebooks/02_exploration.ipynb). The customer groups are described in the [segmentation notebook](notebooks/03_segmentation.ipynb), and the simple rule our models must beat in the [baselines notebook](notebooks/04_baselines.ipynb). The model comparison is in the [models notebook](notebooks/05_models.ipynb).
+Every cleaning decision is explained in the [cleaning log](reports/cleaning_log.md). The query results are explained in the [SQL findings](reports/sql_findings.md), and the charts in the [exploration notebook](notebooks/02_exploration.ipynb). The customer groups are described in the [segmentation notebook](notebooks/03_segmentation.ipynb), and the simple rule our models must beat in the [baselines notebook](notebooks/04_baselines.ipynb). The model comparison is in the [models notebook](notebooks/05_models.ipynb), and the test results in the [final evaluation notebook](notebooks/06_final_evaluation.ipynb).
 
 ## Folders
 
