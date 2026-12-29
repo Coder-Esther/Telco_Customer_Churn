@@ -1,0 +1,140 @@
+"""Churn-rate tables and simple charts for the exploration notebook."""
+
+import matplotlib.pyplot as plt
+import pandas as pd
+from matplotlib.colors import LinearSegmentedColormap
+
+BLUE = "#257de0"
+ORANGE = "#f47230"
+TEXT = "#191919"
+MUTED = "#666666"
+GRID = "#e6e6e6"
+BLUES = LinearSegmentedColormap.from_list("blues", ["#cce3fd", "#338ced", "#0e3d7e"])
+
+# Rates from fewer customers than this are too unreliable to show.
+MIN_CUSTOMERS = 50
+
+
+def add_bands(customers):
+    """Add tenure and monthly charge bands, used only for charts."""
+    return customers.assign(
+        tenure_band=pd.cut(
+            customers["tenure"],
+            bins=[-1, 6, 12, 24, 48, 72],
+            labels=["0-6", "7-12", "13-24", "25-48", "49-72"],
+        ),
+        charge_band=pd.cut(
+            customers["monthly_charges"],
+            bins=[0, 30, 50, 70, 90, 120],
+            labels=["Up to $30", "$30-50", "$50-70", "$70-90", "Over $90"],
+        ),
+    )
+
+
+def churn_rate_by(customers, columns):
+    """Return the number of customers and churn rate (%) for each group."""
+    churned = customers["churn"].eq("Yes") * 100
+    return (
+        customers.assign(churned=churned)
+        .groupby(columns, observed=True)["churned"]
+        .agg(customers="size", churn_rate="mean")
+    )
+
+
+def _finish(ax, title, subtitle):
+    """Apply the shared title and clean style."""
+    ax.set_title(title, loc="left", fontsize=13, fontweight="bold", color=TEXT, pad=28)
+    ax.text(0, 1.03, subtitle, transform=ax.transAxes, fontsize=10, color=MUTED)
+    ax.spines[:].set_visible(False)
+    ax.tick_params(length=0, colors=MUTED)
+    ax.figure.tight_layout()
+    return ax.figure
+
+
+def plot_bars(table, average, title, subtitle, xlabel):
+    """Draw one bar per group, with the overall churn rate as a dashed line."""
+    _, ax = plt.subplots(figsize=(8, 4.5))
+    labels = [f"{name}\n(n={n:,})" for name, n in table["customers"].items()]
+    bars = ax.bar(labels, table["churn_rate"], width=0.45, color=BLUE, zorder=2)
+    ax.bar_label(bars, fmt="%.1f%%", padding=3, color=TEXT)
+
+    ax.axhline(average, color=MUTED, linewidth=1.5, linestyle=(0, (4, 3)), zorder=3)
+    ax.annotate(
+        f"Average\n{average:.1f}%",
+        xy=(1.01, average),
+        xycoords=("axes fraction", "data"),
+        va="center",
+        color=MUTED,
+    )
+    ax.set_ylim(0, table["churn_rate"].max() * 1.15)
+    ax.yaxis.set_major_formatter("{x:.0f}%")
+    ax.grid(axis="y", color=GRID, zorder=0)
+    ax.set_xlabel(xlabel, color=MUTED)
+    return _finish(ax, title, subtitle)
+
+
+def plot_heatmap(table, title, subtitle, xlabel, ylabel):
+    """Draw churn rates for two factors at once. Small groups are left blank."""
+    rates = table["churn_rate"].unstack()
+    counts = table["customers"].unstack()
+    rates = rates.where(counts >= MIN_CUSTOMERS)
+
+    _, ax = plt.subplots(figsize=(8, 4.8))
+    ax.pcolormesh(rates, cmap=BLUES, vmin=0, vmax=65, edgecolor="white", linewidth=2)
+    for row in range(len(rates.index)):
+        for column in range(len(rates.columns)):
+            rate, count = rates.iloc[row, column], counts.iloc[row, column]
+            if pd.notna(rate):
+                label = f"{rate:.1f}%\nn={count:,.0f}"
+                color = "white" if rate > 30 else TEXT
+            else:
+                label = "Too few" if pd.notna(count) else "None"
+                color = MUTED
+            ax.text(column + 0.5, row + 0.5, label, ha="center", va="center", color=color)
+
+    ax.set_xticks([i + 0.5 for i in range(len(rates.columns))], rates.columns)
+    ax.set_yticks([i + 0.5 for i in range(len(rates.index))], rates.index)
+    ax.invert_yaxis()
+    ax.set_xlabel(xlabel, color=MUTED)
+    ax.set_ylabel(ylabel, color=MUTED)
+    return _finish(ax, title, subtitle)
+
+
+def compare_services(customers, services):
+    """Return the churn rate with and without each service, as one table."""
+    rows = {
+        name: churn_rate_by(customers, column)["churn_rate"]
+        for column, name in services.items()
+    }
+    table = pd.DataFrame(rows).T[["No", "Yes"]]
+    table["difference"] = table["Yes"] - table["No"]
+    return table.sort_values("difference")
+
+
+def plot_services(table, title, subtitle):
+    """Draw two dots per service: churn without it and churn with it."""
+    _, ax = plt.subplots(figsize=(8, 4.5))
+    ax.hlines(table.index, table["No"], table["Yes"], color=GRID, linewidth=3, zorder=1)
+    for column, label, color in [
+        ("No", "Without the service", ORANGE),
+        ("Yes", "With the service", BLUE),
+    ]:
+        ax.scatter(
+            table[column], table.index, s=90, color=color,
+            edgecolor="white", linewidth=1.5, label=label, zorder=2,
+        )
+    # Write each value on the outer side of its dot, so labels never overlap.
+    for name, row in table.iterrows():
+        low, high = sorted([row["No"], row["Yes"]])
+        ax.annotate(f"{low:.1f}%", (low, name), xytext=(-9, 0),
+                    textcoords="offset points", ha="right", va="center", color=TEXT)
+        ax.annotate(f"{high:.1f}%", (high, name), xytext=(9, 0),
+                    textcoords="offset points", ha="left", va="center", color=TEXT)
+
+    ax.set_xlim(0, 65)
+    ax.xaxis.set_major_formatter("{x:.0f}%")
+    ax.grid(axis="x", color=GRID, zorder=0)
+    ax.invert_yaxis()
+    ax.set_xlabel("Churn rate", color=MUTED)
+    ax.legend(loc="lower left", frameon=False)
+    return _finish(ax, title, subtitle)
