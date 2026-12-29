@@ -1,6 +1,6 @@
 # Telco Customer Churn: who to contact first, and is it worth it?
 
-**Status: in progress.** Stage 1 of 12 (setup) is complete. Results will be added as each stage is run.
+**Status: in progress.** Stages 1 and 2 of 12 (setup and data checks) are complete. Results will be added as each stage is run.
 
 ## Business problem
 
@@ -27,6 +27,22 @@ py -3.14 -m venv .venv
 .venv\Scripts\python.exe -m pip install -r requirements.txt
 ```
 
+## Run it
+
+Clean the data and create the train/test split:
+
+```powershell
+.venv\Scripts\python.exe -m src.prepare_data
+```
+
+Run the tests:
+
+```powershell
+.venv\Scripts\python.exe -m pytest
+```
+
+Every cleaning decision is explained in the [cleaning log](reports/cleaning_log.md).
+
 ## Folders
 
 | Folder | Contents |
@@ -37,4 +53,4 @@ py -3.14 -m venv .venv
 | `sql` | Business queries |
 | `src` | Reusable code |
 | `tests` | Automated tests |
-| `reports/figures` | Saved charts |
+| `reports` | Cleaning log and saved charts |

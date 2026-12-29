@@ -11,3 +11,10 @@ FIGURES_DIR = PROJECT_ROOT / "reports" / "figures"
 
 # One fixed seed, so random steps (such as the train/test split) are repeatable.
 RANDOM_STATE = 42
+
+CLEAN_CSV = PROCESSED_DIR / "customers_clean.csv"
+TRAIN_CSV = PROCESSED_DIR / "train.csv"
+TEST_CSV = PROCESSED_DIR / "test.csv"
+
+# Share of customers held back for the final evaluation.
+TEST_SIZE = 0.20
